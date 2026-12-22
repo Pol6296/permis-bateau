@@ -1,5 +1,5 @@
 import { esc, icone, bouton, lienBouton, pluriel, dateCourte } from '../dom.js';
-import { prochaineEtape, questionsAReviser, maitrise, NIVEAUX, MODES } from '../../core/engine.js';
+import { prochaineEtape, questionsAReviser, maitrise, NIVEAUX, MODES, TAILLE_REVISION } from '../../core/engine.js';
 
 /** Description lisible de la session en cours. */
 export function decrireSession(ctx) {
@@ -18,7 +18,8 @@ export function actionEtape(ctx, etape) {
   switch (etape.type) {
     case 'lecon': return { libelle: `Lire : ${etape.lecon.titre}`, href: `#/lecon/${etape.lecon.id}` };
     case 'exercice': return { libelle: `S'entraîner : ${etape.module.titre}`, action: 'exercice-module', module: etape.module.id };
-    case 'revision': return { libelle: `Revoir ${pluriel(etape.nb, 'question')}`, action: 'revision' };
+    // Une révision reprend au plus TAILLE_REVISION questions : le bouton annonce ce qu'il lance vraiment.
+    case 'revision': return { libelle: `Réviser ${pluriel(Math.min(etape.nb, TAILLE_REVISION), 'question')}`, action: 'revision' };
     case 'final': return { libelle: 'Passer l\'examen final d\'entraînement', href: '#/examens' };
     default: return { libelle: 'Passer un examen blanc', href: '#/examens' };
   }

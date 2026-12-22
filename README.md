@@ -4,7 +4,57 @@ Site francophone d'entraînement à l'épreuve théorique du **permis plaisance,
 
 > Outil d'entraînement personnel : il complète la formation obligatoire en bateau-école agréé et ne remplace pas l'examen officiel. Les questions sont originales.
 
-## Pour l'apprenant : ouvrir le site
+**Utiliser le site en ligne : https://pol6296.github.io/permis-bateau/** — rien à installer, sur ordinateur, tablette ou téléphone.
+
+## Aperçu
+
+Les captures ci-dessous montrent un apprenant fictif, « Jean », après quelques séances : les scores sont des données de démonstration.
+
+### Un accueil qui indique la prochaine étape
+
+<img src="docs/images/accueil.png" alt="Page d'accueil : « Bonjour Jean », la prochaine étape conseillée (réviser 15 questions), la route des modules avec leur maîtrise et le dernier examen blanc réussi à 37 sur 40" width="820">
+
+À la première visite, le site demande seulement un prénom (facultatif) et le point de départ ; un diagnostic de quelques questions peut proposer le niveau.
+
+<img src="docs/images/accueil-premiere-visite.png" alt="Première visite : titre « Apprendre à naviguer, pas à pas », choix du prénom et du niveau, explication du fonctionnement en trois étapes" width="820">
+
+### Des leçons courtes, avec des activités à manipuler
+
+Exemple : faire le tour d'un navire de nuit pour comprendre quels feux on voit selon sa position.
+
+<img src="docs/images/lecon-feux.png" alt="Activité « Tour d'horizon » : choix du type de navire, dessin des feux vus de nuit, curseur de position autour du navire et explication de ce que l'on voit" width="560">
+
+### Des questions corrigées et expliquées
+
+Chaque réponse est expliquée, avec la référence réglementaire et un lien vers la leçon. Une erreur revient plus tard en révision.
+
+<img src="docs/images/question-visuelle.png" alt="Question sur les feux d'un navire à moteur : réponse fausse marquée d'une croix, bonne réponse signalée en pointillés, explication, référence au RIPAM et lien vers la leçon" width="680">
+
+### Des examens blancs au format de l'épreuve
+
+40 questions, réussite à partir de 35 bonnes réponses. Le bilan liste les thèmes à retravailler et explique chaque erreur.
+
+<img src="docs/images/resultat-examen.png" alt="Bilan d'examen blanc : réussi, 37 bonnes réponses sur 40, barre de score avec le seuil de 35, thèmes à retravailler avec un lien pour s'entraîner" width="820">
+
+### Un suivi des progrès
+
+<img src="docs/images/progres.png" alt="Page « Vos progrès » : maîtrise par module en barres avec pourcentage et état, prochaine étape et chiffres clés" width="820">
+
+<img src="docs/images/graphique-examens.png" alt="Courbe des scores aux examens blancs avec la ligne pointillée du seuil de réussite" width="560">
+
+### Un glossaire de 186 termes
+
+<img src="docs/images/glossaire.png" alt="Glossaire alphabétique avec recherche, définitions et favoris" width="820">
+
+### Pensé aussi pour le téléphone
+
+<p>
+<img src="docs/images/mobile-accueil.png" alt="Accueil sur téléphone" width="260">
+&nbsp;
+<img src="docs/images/mobile-question.png" alt="Question avec schéma de feux sur téléphone, grandes zones de réponse" width="260">
+</p>
+
+## Pour l'apprenant : ouvrir le site sans Internet
 
 1. Ouvrir le dossier `dist`.
 2. Double-cliquer sur **`index.html`**. Le site s'ouvre dans le navigateur (Edge, Chrome, Firefox ou Safari).

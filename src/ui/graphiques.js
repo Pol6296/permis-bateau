@@ -23,7 +23,7 @@ export function courbeExamens(points, { seuil = 35, total = 40 } = {}) {
     <title id="courbe-t">Vos scores aux examens, sur ${total}</title>
     <desc id="courbe-d">${n} examen${n > 1 ? 's' : ''}. ${points.map((p, i) => `Examen ${i + 1} : ${p.juste} sur ${p.total}`).join(', ')}. Seuil de réussite : ${seuil}.</desc>
     ${grad.map(v => `<g class="chart__grid"><line x1="${g}" x2="${L - d}" y1="${y(v)}" y2="${y(v)}"/><text x="${g - 8}" y="${y(v) + 5}" text-anchor="end">${v}</text></g>`).join('')}
-    <g class="chart__threshold"><line x1="${g}" x2="${L - d}" y1="${y(seuil)}" y2="${y(seuil)}"/><text x="${L - d}" y="${y(seuil) - 8}" text-anchor="end">Seuil de réussite : ${seuil}</text></g>
+    <g class="chart__threshold"><line x1="${g}" x2="${L - d}" y1="${y(seuil)}" y2="${y(seuil)}"/></g>
     ${n > 1 ? `<path class="chart__line" d="${trace}"/>` : ''}
     ${points.map((p, i) => {
       const ok = p.juste >= seuil;
@@ -33,5 +33,5 @@ export function courbeExamens(points, { seuil = 35, total = 40 } = {}) {
   const tableau = `<details class="chart__data"><summary>Voir les chiffres</summary><table>
     <thead><tr><th scope="col">N°</th><th scope="col">Date</th><th scope="col">Type</th><th scope="col">Score</th><th scope="col">Résultat</th></tr></thead>
     <tbody>${points.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(dateCourte(p.date))}</td><td>${p.final ? 'Examen final' : 'Examen blanc'}</td><td><a href="#/resultat/${p.n}">${p.juste} / ${p.total}</a></td><td>${p.juste >= seuil ? 'Réussi' : 'Non réussi'}</td></tr>`).join('')}</tbody></table></details>`;
-  return `<figure class="chart chart--line">${svg}<figcaption class="hint">Rond : examen réussi. Carré : seuil non atteint. « F » : examen final.</figcaption>${tableau}</figure>`;
+  return `<figure class="chart chart--line">${svg}<figcaption class="hint">Ligne pointillée : seuil de réussite (${seuil} sur ${total}). Rond : examen réussi. Carré : seuil non atteint. « F » : examen final.</figcaption>${tableau}</figure>`;
 }

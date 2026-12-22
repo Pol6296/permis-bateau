@@ -636,7 +636,6 @@ details[open] > summary:has(.inline-h)::before { transform: rotate(45deg); }
 .chart__svg text { font-size: 15px; fill: var(--encre-douce); font-variant-numeric: tabular-nums; }
 .chart__grid line { stroke: var(--filet); stroke-width: 1; }
 .chart__threshold line { stroke: var(--encre); stroke-width: 2; stroke-dasharray: 8 6; }
-.chart__threshold text { fill: var(--encre); font-weight: 700; }
 .chart__line { fill: none; stroke: var(--marine); stroke-width: 2.5; stroke-linejoin: round; }
 .chart__point circle, .chart__point rect { stroke: var(--blanc); stroke-width: 2; }
 .chart__point.is-ok circle { fill: var(--juste); }
@@ -736,8 +735,10 @@ fieldset.field > .choices + .hint { margin-top: var(--e-2); }
 .ix__readout:empty { display: none; }
 .ix__readout .ix__note { margin-top: var(--e-4); }
 .ix__nuit .cluster { align-items: center; }
-.ix__readout dl { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: var(--e-2) var(--e-4); margin: 0; }
-.ix__readout dt { font-weight: 650; color: var(--encre-douce); }
+/* Libellé au-dessus de sa valeur : la colonne de lecture reste étroite à côté du dessin, deux colonnes y écrasaient le texte. */
+.ix__readout dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
+.ix__readout dt { font-weight: 650; color: var(--encre-douce); font-size: var(--t-petit); }
+.ix__readout dd + dt { margin-top: var(--e-3); }
 .ix__readout dd { margin: 0; }
 .ix__big { font-family: var(--police-titre); font-size: 1.75rem; line-height: 1.2; margin: 0 0 var(--e-2); font-variant-numeric: tabular-nums; }
 .ix__note { font-size: var(--t-petit); color: var(--encre-douce); }
