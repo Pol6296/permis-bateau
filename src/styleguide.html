@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide de style · Cap au large</title>
+  <link rel="stylesheet" href="./styles/main.css">
+  <style>
+    /* Mise en page propre au guide (pas utilisée par le site) */
+    .sg-section { padding-top: var(--e-6); margin-top: var(--e-7); border-top: 3px double var(--encre); }
+    .sg-ex { margin: var(--e-5) 0 var(--e-6); }
+    .sg-ex__titre { font-family: var(--police-texte); font-size: 1rem; font-weight: 700; color: var(--encre-douce); margin: 0 0 var(--e-3); }
+    .sg-demo { padding: var(--e-5); background: var(--papier); border: 1px dashed var(--haut-fond-fort); border-radius: var(--rayon-bloc); }
+    .sg-code > summary { min-height: 2.75rem; display: inline-flex; align-items: center; color: var(--marine); font-weight: 600; cursor: pointer; }
+    .sg-code pre { overflow-x: auto; max-height: 22rem; padding: var(--e-4); background: var(--nuit); color: var(--nuit-texte); border-radius: var(--rayon-controle); font-size: 0.8125rem; line-height: 1.5; white-space: pre-wrap; }
+    .sg-palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--e-4); list-style: none; padding: 0; }
+    .sg-palette li { margin: 0; border: 1px solid var(--filet); border-radius: var(--rayon-controle); overflow: hidden; background: var(--blanc); font-size: var(--t-petit); }
+    .sg-palette span { display: block; height: 4rem; }
+    .sg-palette p { margin: 0; padding: var(--e-2) var(--e-3); }
+    .sg-planche { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--e-6) var(--e-5); }
+    .sg-planche code { font-size: 0.8125rem; color: var(--encre-douce); }
+    .sg-planche .tag { margin-left: var(--e-2); border-color: var(--ocre); color: var(--ocre); }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#" aria-label="Cap au large, accueil"><svg class="icon brand__mark" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.8"/><path d="M6 6l3.3 3.3M18 6l-3.3 3.3M6 18l3.3-3.3M18 18l-3.3-3.3"/></svg><span><span class="brand__name">Cap au large</span><span class="brand__sub">Guide de style</span></span></a>
+      <button class="btn btn--quiet nav-toggle" type="button" aria-expanded="false" aria-controls="navigation"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <nav id="navigation" class="site-nav" aria-label="Sections du guide">
+        <ul class="site-nav__main">
+          <li><a href="#identite" aria-current="page">Identité</a></li>
+          <li><a href="#lecon">Leçon</a></li>
+          <li><a href="#exercices">Exercices</a></li>
+          <li><a href="#suivi">Suivi</a></li>
+          <li><a href="#interactifs">Interactifs</a></li>
+          <li><a href="#schemas">Schémas</a></li>
+        </ul>
+        <ul class="site-nav__secondary"><li><a href="#formulaires">Formulaires</a></li><li><a href="#avis">Avis</a></li><li><a href="./index.html">Le site</a></li></ul>
+      </nav>
+    </div>
+  </header>
+  <main class="site-main" id="contenu" tabindex="-1">
+  <div class="page">
+    <header class="page-head">
+      <p class="eyebrow">Mission 3 · référence des vues</p>
+      <h1>Guide de style</h1>
+      <p class="lede">Chaque composant est montré avec son balisage exact (bouton « Balisage » sous l’exemple). Les vues de <code>src/ui/</code> utilisent ce balisage ; les styles sont dans <code>src/styles/</code>. Principes, palette et parcours : <code>docs/UX.md</code>.</p>
+    </header>
+
+    <!-- IDENTITÉ ---------------------------------------------------------- -->
+    <section id="identite" aria-labelledby="h-identite">
+      <h2 id="h-identite">Identité : « carte et carnet »</h2>
+      <p class="measure">Papier de carte, encre bleu nuit, teinte des petits fonds pour les encadrés et les schémas, magenta des feux sur les cartes marines comme unique accent (route du parcours, focus, termes du glossaire). Pas de cartes répétées, pas de dégradés, pas de badges.</p>
+      <ul class="sg-palette">
+        <li><span style="background:#102A3C"></span><p><strong>Encre</strong> #102A3C<br>13,8:1 sur papier</p></li>
+        <li><span style="background:#46596A"></span><p><strong>Encre douce</strong> #46596A<br>6,7:1 sur papier</p></li>
+        <li><span style="background:#F6F7F3;border-bottom:1px solid #D5DDE2"></span><p><strong>Papier</strong> #F6F7F3<br>fond de page</p></li>
+        <li><span style="background:#E2EDF1"></span><p><strong>Haut-fond</strong> #E2EDF1<br>encadrés, schémas</p></li>
+        <li><span style="background:#17466E"></span><p><strong>Marine</strong> #17466E<br>blanc dessus 9,8:1</p></li>
+        <li><span style="background:#A3256B"></span><p><strong>Magenta de carte</strong> #A3256B<br>6,4:1 sur papier</p></li>
+        <li><span style="background:#1D6B3A"></span><p><strong>Juste</strong> #1D6B3A<br>5,7:1 sur son fond</p></li>
+        <li><span style="background:#A42A22"></span><p><strong>Faux</strong> #A42A22<br>6,1:1 sur son fond</p></li>
+        <li><span style="background:#7A4A00"></span><p><strong>Ocre (attention)</strong> #7A4A00<br>6,6:1 sur sable</p></li>
+        <li><span style="background:#0E2A44"></span><p><strong>Nuit</strong> #0E2A44<br>pied de page</p></li>
+      </ul>
+      <div class="sg-ex">
+        <p class="sg-ex__titre">Typographie</p>
+        <div class="sg-demo stack">
+          <h1 style="margin:0">Titre de page, serif (h1)</h1>
+          <h2 style="margin:0">Titre de section (h2)</h2>
+          <h3 style="margin:0">Sous-titre en sans-serif (h3)</h3>
+          <p class="lede" style="margin:0">Chapeau : une ou deux phrases qui disent ce que la page apporte.</p>
+          <p style="margin:0">Texte courant : 18 px sur téléphone, 19 px sur grand écran, interligne 1,6, lignes de 68 caractères au plus. Un mot du bord comme <a class="term" href="#" data-terme="babord">bâbord</a> est souligné en pointillé magenta.</p>
+          <p class="muted" style="margin:0">Texte secondaire (.muted), jamais sous 15 px.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIONS ------------------------------------------------------------ -->
+    <section class="sg-section" aria-labelledby="h-actions">
+      <h2 id="h-actions">Actions</h2>
+      <div class="sg-ex" data-exemple>
+        <p class="sg-ex__titre">Boutons et liens fléchés</p>
+        <div class="sg-demo cluster">
+          <button type="button" class="btn btn--primary"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Valider ma réponse</span></button>
+          <button type="button" class="btn btn--secondary"><span>Réviser maintenant</span></button>
+          <button type="button" class="btn btn--quiet"><span>Garder mon niveau</span></button>
+          <button type="button" class="btn btn--danger"><span>Effacer ma progression</span></button>
+          <button type="button" class="btn btn--quiet btn--small"><span>S’entraîner</span></button>
+          <a class="link-arrow link-arrow--back" href="#"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Retour au module</a>
+          <a class="link-arrow" href="#">Leçon suivante : Les cardinales<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEÇON ---------------------------------------------------------------- -->
+    <section id="lecon" class="sg-section" aria-labelledby="h-lecon">
+      <h2 id="h-lecon">Leçon</h2>
+      <div class="sg-ex" data-exemple>
+        <p class="sg-ex__titre">En-tête, objectifs, blocs, points clés</p>
+        <div class="sg-demo">
+          <article class="lesson">
+            <header class="page-head">
+              <p class="eyebrow">Le balisage · leçon 3 sur 6</p>
+              <h2 style="font-size:var(--t-h1);font-weight:500;margin-top:0">Les marques cardinales</h2>
+              <p class="lesson__meta"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>6 minutes · Essentiel</p>
+            </header>
+            <div class="lesson-body">
+              <section class="objectives" aria-labelledby="sg-obj"><h2 id="sg-obj">Dans cette leçon, vous apprendrez à</h2><ul><li><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>reconnaître les quatre cardinales ;</span></li><li><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>savoir de quel côté passer.</span></li></ul></section>
+              <div class="lede"><p>Une cardinale ne dit pas où est le danger : elle dit où passer.</p></div>
+              <section class="block block--texte"><h2>Le principe</h2><p>La marque est placée dans le quadrant nord, est, sud ou ouest d’un danger. On passe du côté qu’elle indique, après avoir regardé la <a class="term" href="#" data-terme="carte-marine">carte marine</a>.</p></section>
+              <figure class="figure" data-visuel="bouee/cardinal-n"><figcaption>Cardinale nord : deux cônes pointes en haut.</figcaption></figure>
+              <aside class="block block--exemple"><h3><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.8"/></svg>Exemple concret</h3><p>En sortant de La Trinité, une cardinale sud signale une roche : vous la laissez au nord de votre route.</p></aside>
+              <aside class="block block--situation"><h3><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></svg>Mise en situation</h3><p>Vous apercevez une marque jaune en haut et noire en bas.</p><p><strong>De quel côté passez-vous ?</strong></p><details class="reveal"><summary>Voir la réponse</summary><p>Au sud : c’est une cardinale sud.</p></details></aside>
+              <aside class="block block--astuce"><h3><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-.6c0-.8.4-1.5 1-2A6 6 0 0 0 12 3.5z"/></svg>Astuce</h3><p>Les pointes des cônes montrent où est le noir sur la marque.</p></aside>
+              <aside class="block block--attention" role="note"><h3><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.2v.3"/></svg>Attention</h3><p>Ne passez jamais entre une cardinale et le danger qu’elle signale.</p></aside>
+              <details class="block block--approfondir"><summary>Pour aller plus loin</summary><p>De nuit, les cardinales montrent un feu blanc scintillant dont le nombre d’éclats rappelle un cadran d’horloge.</p></details>
+              <section class="key-points" aria-labelledby="sg-pc"><h2 id="sg-pc">Ce qu’il faut retenir</h2><ul><li>Une cardinale indique où passer.</li><li>Pointes en haut : nord ; en bas : sud.</li></ul></section>
+              <section class="terms" aria-labelledby="sg-tm"><h2 id="sg-tm">Mots vus dans cette leçon</h2><p class="cluster"><a class="term" href="#" data-terme="cardinale">Cardinale</a> <a class="term" href="#" data-terme="voyant">Voyant</a></p></section>
+              <details class="source-list"><summary>Sources de cette leçon (1)</summary><ul><li><a href="#">Ouvrage 3 du Shom, balisage<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8"/></svg><span class="visually-hidden"> (nouvelle fenêtre)</span></a> <span class="muted">· Shom</span> <span class="muted">· consulté le 21/12/2026</span></li></ul></details>
+            </div>
+            <footer class="lesson__end stack">
+              <h2>Et maintenant ?</h2>
+              <p>Exercez-vous tout de suite : c’est le meilleur moyen de retenir.</p>
+              <div class="cluster"><button type="button" class="btn btn--primary"><span>Je m’exerce (6 questions)</span></button><button type="button" class="btn btn--secondary"><span>Marquer comme terminée</span></button></div>
+              <nav class="lesson__nav cluster" aria-label="Leçons voisines"><a class="link-arrow link-arrow--back" href="#">Précédente : Les latérales</a><a class="link-arrow" href="#">Leçon suivante : Danger isolé</a></nav>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXERCICES ------------------------------------------------------------ -->
+    <section id="exercices" class="sg-section" aria-labelledby="h-ex">
+      <h2 id="h-ex">Exercices</h2>
+      <div class="sg-ex" data-exemple>
+        <p class="sg-ex__titre">Question corrigée (radios) avec retour</p>
+        <div class="sg-demo">
+          <section class="quiz">
+            <header class="quiz-head">
+              <p class="eyebrow">Entraînement · Le balisage</p>
+              <div class="quiz-progress">
+                <p><strong>Question 3 sur 6</strong></p>
+                <div class="meter" aria-hidden="true"><span style="width:50%"></span></div>
+                <p class="timer"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>18:30 restantes pour l’examen</span></p>
+              </div>
+            </header>
+            <article class="question">
+              <h3 class="question-prompt">Quelle marque est représentée ?</h3>
+              <form class="stack" novalidate>
+                <figure class="figure" data-visuel="bouee/cardinal-n?masque"></figure>
+                <fieldset class="choices-group">
+                  <legend class="visually-hidden">Réponses proposées</legend>
+                  <p class="hint">Une seule réponse.</p>
+                  <div class="choices">
+                    <label class="choice choice--wrong"><input type="radio" name="sg-q" checked disabled><span class="choice__key" aria-hidden="true">A</span><span class="choice__text">Cardinale sud</span><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="choice__mark">Votre réponse</span></label>
+                    <label class="choice choice--correct"><input type="radio" name="sg-q" disabled><span class="choice__key" aria-hidden="true">B</span><span class="choice__text">Cardinale nord</span><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="choice__mark">Bonne réponse</span></label>
+                    <label class="choice"><input type="radio" name="sg-q" disabled><span class="choice__key" aria-hidden="true">C</span><span class="choice__text">Marque de danger isolé</span></label>
+                  </div>
+                </fieldset>
+                <div class="feedback feedback--ko" role="status" tabindex="-1">
+                  <p class="feedback__verdict"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><strong>Pas tout à fait.</strong></p>
+                  <p>La bonne réponse : <strong>Cardinale nord</strong>.</p>
+                  <p>Deux cônes pointes en haut et le noir en haut : c’est la cardinale nord.</p>
+                  <p class="muted">Référence : Shom, ouvrage 3</p>
+                  <div class="cluster"><a class="link-arrow" href="#">Revoir la leçon : Les cardinales</a></div>
+                </div>
+                <div class="quiz-actions cluster"><button type="button" class="btn btn--primary"><span>Question suivante</span></button></div>
+              </form>
+            </article>
+            <footer class="quiz-foot cluster"><button type="button" class="btn btn--quiet"><span>Quitter et reprendre plus tard</span></button></footer>
+          </section>
+        </div>
+      </div>
+
+      <div class="sg-ex" data-exemple>
+        <p class="sg-ex__titre">Choix multiples avant validation, erreur de saisie, réponse manquée</p>
+        <div class="sg-demo">
+          <fieldset class="choices-group" aria-invalid="true">
+            <legend class="visually-hidden">Réponses proposées</legend>
+            <p class="hint">Plusieurs réponses possibles : cochez toutes les bonnes réponses.</p>
+            <div class="choices">
+              <label class="choice"><input type="checkbox" name="sg-m" checked><span class="choice__key" aria-hidden="true">A</span><span class="choice__text">Un gilet par personne</span></label>
+              <label class="choice"><input type="checkbox" name="sg-m"><span class="choice__key" aria-hidden="true">B</span><span class="choice__text">Une lampe étanche</span></label>
+              <label class="choice choice--missed"><input type="checkbox" name="sg-m2" disabled><span class="choice__key" aria-hidden="true">C</span><span class="choice__text">Un moyen d’assèchement</span><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16.5v.5"/></svg><span class="choice__mark">Bonne réponse que vous n’avez pas cochée</span></label>
+            </div>
+            <p class="field-error">Choisissez une réponse avant de valider.</p>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="sg-ex" data-exemple>
+        <p class="sg-ex__titre">Réponses illustrées</p>
+        <div class="sg-demo">
+          <div class="choices choices--visual">
+            <label class="choice choice--visual"><input type="radio" name="sg-v"><span class="choice__key" aria-hidden="true">A</span><figure class="figure figure--option" data-visuel="bouee/cardinal-e?masque"></figure><span class="choice__text">Marque noire à bande jaune, cônes base contre base</span></label>
+            <label class="choice choice--visual"><input type="radio" name="sg-v"><span class="choice__key" aria-hidden="true">B</span><figure class="figure figure--option" data-visuel="bouee/cardinal-o?masque"></figure><span class="choice__text">Marque jaune à bande noire, cônes pointe contre pointe</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-ex" data-exemple>
+        <p class="sg-ex__titre">Association (corrigée)</p>
+        <div class="sg-demo">
+          <fieldset class="match">
+            <legend class="hint">Associez chaque élément de gauche à sa signification.</legend>
+            <div class="match__row choice--correct"><label for="sg-m0" class="match__left">Un son bref</label><select id="sg-m0" disabled><option>Je viens sur tribord</option></select><span class="choice__mark"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Juste</span></div>
+            <div class="match__row choice--wrong"><label for="sg-m1" class="match__left">Deux sons brefs</label><select id="sg-m1" disabled><option>Je bats en arrière</option></select><span class="choice__mark"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Réponse attendue : Je viens sur bâbord</span></div>
+            <div class="match__row"><label for="sg-m2" class="match__left">Trois sons brefs</label><select id="sg-m2"><option value="">Choisir…</option><option>Je bats en arrière</option></select></div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="sg-ex" data-exemple>
+        <p class="sg-ex__titre">Scénario et grille de l’examen</p>
+        <div class="sg-demo stack">
+          <div class="scenario-context"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 20V4.5M6 5h11l-2.5 4L17 13H6"/></svg><div><p>Vous rentrez au port de nuit, par visibilité moyenne.</p></div></div>
+          <ol class="scenario-steps"><li class="scenario-step"><h3 class="question-prompt">Étape 1 sur 2 · Vous voyez un feu vert seul. Que voyez-vous ?</h3><p class="hint">…choix comme ci-dessus…</p></li></ol>
+          <details class="quiz-grid" open><summary>Aller à une question (3 répondues sur 8)</summary>
+            <ol class="quiz-grid__list">
+              <li><button type="button" class="quiz-grid__item is-answered" aria-label="Question 1, répondue">1</button></li>
+              <li><button type="button" class="quiz-grid__item is-answered" aria-label="Question 2, répondue">2</button></li>
+              <li><button type="button" class="quiz-grid__item is-answered" aria-current="step" aria-label="Question 3, répondue">3</button></li>
+              <li><button type="button" class="quiz-grid__item" aria-label="Question 4, sans réponse">4<span aria-hidden="true">·</span></button></li>
+              <li><button type="button" class="quiz-grid__item" aria-label="Question 5, sans réponse">5<span aria-hidden="true">·</span></button></li>
+            </ol></details>
+          <p class="timer timer--low"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>1:48 restantes pour l’examen</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUIVI ---------------------------------------------------------------- -->
+    <section id="suivi" class="sg-section" aria-labelledby="h-suivi">
+      <h2 id="h-suivi">Suivi et résultats</h2>
+      <div class="sg-ex" data-exemple>
+        <p class="sg-ex__titre">Reprise et route du parcours (accueil)</p>
+        <div class="sg-demo stack">
+          <section class="resume" aria-labelledby="sg-rep"><h2 id="sg-rep" class="resume__label"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5V9h4.5"/></svg> Reprendre là où vous en étiez</h2><p class="resume__title">Exercice de la leçon « Les marques cardinales »</p><p class="resume__meta">Question 4 sur 8 · 3 réponses données</p><a class="btn btn--primary" href="#"><span>Reprendre ma série</span></a></section>
+          <ol class="route" aria-label="Les modules du cours, dans l'ordre conseillé">
+            <li class="route__step route__step--done"><span class="route__marker" aria-hidden="true"></span><div class="route__body"><a class="route__title" href="#"><span class="route__num">1.</span> Premiers repères</a><p class="route__status">Terminé · maîtrise 92 %</p></div></li>
+            <li class="route__step route__step--current"><span class="route__marker" aria-hidden="true"></span><div class="route__body"><a class="route__title" href="#"><span class="route__num">2.</span> Le balisage</a><p class="route__status">En cours · 3 leçons sur 6 · maîtrise 54 %</p><p class="route__summary">Lire les bouées et les marques pour savoir où passer.</p></div></li>
+            <li class="route__step route__step--todo"><span class="route__marker" aria-hidden="true"></span><div class="route__body"><a class="route__title" href="#"><span class="route__num">3.</span> Règles de barre et de route</a><p class="route__status">À découvrir</p></div></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="sg-ex" data-exemple>
+        <p class="sg-ex__titre">Résultat d’examen (jauge avec seuil), erreurs expliquées</p>
+        <div class="sg-demo">
+          <header class="page-head result-head is-fail">
+            <p class="eyebrow">Examen blanc · entraînement · 21 décembre à 18:40 · durée 22 min 10 s</p>
+            <h2 style="font-size:var(--t-h1);font-weight:500;margin-top:0;display:flex;align-items:center;gap:.75rem"><svg class="icon icon--ko" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="width:2.5rem;height:2.5rem"><path d="M6 6l12 12M18 6L6 18"/></svg> Pas encore réussi</h2>
+            <p class="lede">32 bonnes réponses sur 40. Il en faut 35 (5 erreurs au plus) : il en manque 3.</p>
+            <div class="meter meter--exam" role="meter" aria-label="Score de l'examen" aria-valuemin="0" aria-valuemax="40" aria-valuenow="32" aria-valuetext="32 sur 40, seuil 35"><span style="width:80%"></span><i class="meter__threshold" style="left:87.5%"><b>Seuil 35</b></i></div>
+          </header>
+          <div class="cluster result-actions"><button type="button" class="btn btn--primary"><span>Revoir mes 8 erreurs</span></button><a class="btn btn--quiet" href="#"><span>Retour aux examens</span></a></div>
+          <ul class="mastery-list"><li><span class="mastery-list__label">Balisage latéral et cardinal</span><span class="mastery-list__value">3 erreurs sur 6</span><button type="button" class="btn btn--quiet"><span>S’entraîner</span></button></li></ul>
+          <details class="review-item is-ko"><summary><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="visually-hidden">Faux : </span>Quelle marque est représentée ?</summary><div class="stack"><p><strong>Votre réponse :</strong> Cardinale sud</p><p><strong>Bonne réponse :</strong> Cardinale nord</p></div></details>
+          <details class="review-item is-ok"><summary><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span class="visually-hidden">Juste : </span>Que signifie un son bref ?</summary><div class="stack"><p>…</p></div></details>
+        </div>
+      </div>
+
+      <div class="sg-ex" data-exemple>
+        <p class="sg-ex__titre">Tableau de bord : chiffres, barres de maîtrise, historique</p>
+        <div class="sg-demo stack">
+          <dl class="figures"><div><dt>Leçons lues</dt><dd>12 <span class="muted">sur 48</span></dd></div><div><dt>À réviser</dt><dd>7</dd></div></dl>
+          <figure class="chart chart--bars"><figcaption class="visually-hidden">Maîtrise par module</figcaption><ul class="bars">
+            <li class="bar"><a class="bar__label" href="#">1. Premiers repères</a><span class="bar__track" aria-hidden="true"><span class="bar__fill" style="width:92%"></span></span><span class="bar__value">92 % · Acquis</span></li>
+            <li class="bar"><a class="bar__label" href="#">2. Le balisage</a><span class="bar__track" aria-hidden="true"><span class="bar__fill" style="width:54%"></span></span><span class="bar__value">54 % · En cours</span></li>
+            <li class="bar"><a class="bar__label" href="#">3. Règles de route</a><span class="bar__track" aria-hidden="true"><span class="bar__fill" style="width:0%"></span></span><span class="bar__value">Pas encore travaillé</span></li>
+          </ul></figure>
+          <div class="table-wrap"><table class="history-table"><thead><tr><th scope="col">Date</th><th scope="col">Activité</th><th scope="col">Score</th></tr></thead><tbody><tr><td>21 déc. 2026</td><td><a href="#">Examen blanc</a></td><td>36 / 40 <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" role="img" aria-label="réussi"><path d="M4 12.5l5 5L20 6.5"/></svg></td></tr></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULAIRES ------------------------------------------------------------ -->
+    <section id="formulaires" class="sg-section" aria-labelledby="h-form">
+      <h2 id="h-form">Formulaires</h2>
+      <div class="sg-ex" data-exemple>
+        <p class="sg-ex__titre">Champ, choix riches, choix en ligne, interrupteur</p>
+        <div class="sg-demo">
+          <form class="stack form" novalidate>
+            <div class="field"><label for="sg-prenom">Votre prénom <span class="muted">(facultatif)</span></label><p class="hint" id="sg-prenom-aide">Pour vous saluer à chaque visite.</p><input id="sg-prenom" type="text" aria-describedby="sg-prenom-aide"></div>
+            <fieldset class="field"><legend>Où en êtes-vous ?</legend><div class="choices">
+              <label class="choice choice--rich"><input type="radio" name="sg-niv" checked><span class="choice__text"><strong>Je découvre la navigation</strong><span class="muted">Je pars de zéro.</span></span></label>
+              <label class="choice choice--rich"><input type="radio" name="sg-niv"><span class="choice__text"><strong>J’ai déjà navigué</strong><span class="muted">Je connais quelques bases.</span></span></label>
+            </div></fieldset>
+            <fieldset class="field"><legend>Taille du texte</legend><div class="cluster"><label class="choice choice--inline"><input type="radio" name="sg-t" checked><span>Normale</span></label><label class="choice choice--inline"><input type="radio" name="sg-t"><span>Grande</span></label></div></fieldset>
+            <label class="toggle"><input type="checkbox"> Mes favoris uniquement (3)</label>
+            <div class="field"><label for="sg-sel">Thème</label><select id="sg-sel"><option>Tous les modules</option></select></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVIS ------------------------------------------------------------------ -->
+    <section id="avis" class="sg-section" aria-labelledby="h-avis">
+      <h2 id="h-avis">Avis et états vides</h2>
+      <div class="sg-ex" data-exemple>
+        <p class="sg-ex__titre">Avis (information, attention, erreur), état vide</p>
+        <div class="sg-demo">
+          <p class="notice"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.4"/></svg><span>Ces examens sont des outils d’entraînement, sans valeur officielle.</span></p>
+          <p class="notice notice--warning"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.2v.3"/></svg><span>Une série est déjà en cours. La commencer remplacera cette série.</span></p>
+          <p class="notice notice--error"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.2v.3"/></svg><span>Ce fichier n’est pas une sauvegarde de Cap au large. Aucune donnée n’a été modifiée.</span></p>
+          <p class="empty-state">Aucune erreur à revoir pour l’instant. Les questions manquées apparaîtront ici.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIFS ------------------------------------------------------------ -->
+    <section id="interactifs" class="sg-section" aria-labelledby="h-ix">
+      <h2 id="h-ix">Interactifs</h2>
+      <p class="measure">Montés comme dans une leçon : <code>&lt;section class="block block--interactif"&gt;&lt;div data-interactif="clé"&gt;&lt;/div&gt;&lt;/section&gt;</code>, puis <code>interactifs[clé].monter(div, { niveau, rendreVisuel })</code>.</p>
+      <div id="sg-interactifs" class="stack stack--large"></div>
+    </section>
+
+    <!-- SCHÉMAS ----------------------------------------------------------------- -->
+    <section id="schemas" class="sg-section" aria-labelledby="h-sch">
+      <h2 id="h-sch">Planche des schémas</h2>
+      <p class="measure">Tous les schémas du catalogue (<code>src/visuals/index.js</code>). « Variante masquée » affiche la version utilisée dans les questions, sans libellé qui donne la réponse. Une étiquette « à vérifier » signale un schéma à faire confirmer par la mission Recherche.</p>
+      <label class="toggle"><input type="checkbox" id="sg-masque"> Variante masquée</label>
+      <div id="sg-planche" class="sg-planche"></div>
+    </section>
+  </div>
+  </main>
+  <footer class="site-footer"><div class="site-footer__inner"><p><strong>Cap au large</strong> · guide de style interne, non publié.</p><ul><li><a href="./index.html">Ouvrir le site</a></li></ul></div></footer>
+</div>
+
+<script type="module">
+  import { catalogue, rendreVisuel } from './visuals/index.js';
+  import { interactifs } from './interactifs/index.js';
+
+  // Schémas dans les exemples
+  for (const f of document.querySelectorAll('[data-visuel]')) f.insertAdjacentHTML('afterbegin', rendreVisuel(f.dataset.visuel));
+
+  // Balisage affiché sous chaque exemple (copie exacte du DOM de démonstration)
+  const indenter = (html) => html.replace(/>\s*</g, '>\n<').replace(/<svg[\s\S]*?<\/svg>/g, '<svg class="icon" …>…</svg>');
+  for (const ex of document.querySelectorAll('[data-exemple]')) {
+    const demo = ex.querySelector('.sg-demo');
+    const d = document.createElement('details');
+    d.className = 'sg-code';
+    d.innerHTML = '<summary>Balisage</summary><pre><code></code></pre>';
+    d.querySelector('code').textContent = indenter(demo.innerHTML.trim());
+    ex.append(d);
+  }
+
+  // Interactifs
+  const zone = document.getElementById('sg-interactifs');
+  for (const [cle, it] of Object.entries(interactifs)) {
+    const s = document.createElement('section');
+    s.className = 'block block--interactif';
+    s.setAttribute('aria-label', it.titre);
+    s.innerHTML = `<p class="sg-ex__titre"><code>${cle}</code></p><div data-interactif="${cle}"></div>`;
+    zone.append(s);
+    try { it.monter(s.querySelector('[data-interactif]'), { niveau: 1, rendreVisuel }); }
+    catch (e) { s.insertAdjacentHTML('beforeend', `<p class="notice notice--error">${e.message}</p>`); console.error(e); }
+  }
+
+  // Planche des schémas
+  const planche = document.getElementById('sg-planche');
+  const dessiner = () => {
+    const masque = document.getElementById('sg-masque').checked;
+    planche.innerHTML = Object.entries(catalogue).map(([cle, v]) =>
+      `<figure class="figure">${rendreVisuel(cle, { masque })}<figcaption><strong>${v.titre}</strong><br><code>${cle}</code>${v.aVerifier ? '<span class="tag">à vérifier</span>' : ''}</figcaption></figure>`).join('');
+  };
+  document.getElementById('sg-masque').addEventListener('change', dessiner);
+  dessiner();
+
+  // Menu sur téléphone
+  const t = document.querySelector('.nav-toggle');
+  t.addEventListener('click', () => t.setAttribute('aria-expanded', String(t.getAttribute('aria-expanded') !== 'true')));
+</script>
+</body>
+</html>

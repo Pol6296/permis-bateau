@@ -1,0 +1,16 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { modules, glossary, questions } from '../content.js';
+import { sources } from '../sources.js';
+import { demarches } from '../demarches.js';
+import { visuals } from '../visuals.js';
+import { freshState, readState, writeState, makeQuestionSet, createSession, recordAnswer, isCorrect, finishSession, recommendedModule, validateContent, stats } from '../engine.js';
+const fixed = ()=>.43;
+const pick = (state,mode,moduleId=null,difficulty=null) => makeQuestionSet({questions,modules,state,mode,moduleId,difficulty,random:fixed});
+const storage={data:new Map(),setItem(key,value){this.data.set(key,value)},getItem(key){return this.data.get(key)}};
+test('la banque, le glossaire, les leçons, les sources et les visuels sont cohérents',()=>validateContent({modules,glossary,questions,sources,demarches,visuals}));
+test('correction stricte des réponses à choix multiples',()=>{assert.equal(isCorrect([2,0],[0,2]),true);assert.equal(isCorrect([0],[0,2]),false);assert.equal(isCorrect([0,2,2],[0,2]),false);assert.equal(isCorrect(undefined,[0]),false);});
+test('niveaux et révision adaptative',()=>{const state=freshState();const sets=[1,2,3].map(difficulty=>pick(state,'practice',null,difficulty));assert.ok(sets.every(set=>set.length===10));assert.ok(sets.every((set,i)=>set.every(question=>question.difficulty===i+1)));const question=sets[0][0];recordAnswer(state,question,[]);assert.equal(recommendedModule(state,modules).id,question.module);assert.deepEqual(pick(state,'review').map(q=>q.id),[question.id]);recordAnswer(state,question,question.correct);assert.equal(pick(state,'review').length,0);assert.equal(stats(state,question.module).percent,100);});
+test('diagnostic, niveaux recommandés, choix manuel persistant',()=>{for(const [fraction,expected] of [[0,1],[.7,2],[1,3]]){const state=freshState();const set=pick(state,'diagnostic');assert.equal(set.length,modules.length);state.session=createSession('diagnostic',set);for(const q of set.slice(0,Math.floor(set.length*fraction)))state.session.answers[q.id]=q.correct;const entry=finishSession(state,questions);assert.equal(entry.correct,Math.floor(set.length*fraction));assert.equal(state.level,expected);assert.equal(state.session,null);}});
+test('examen blanc de 40 questions, seuil 35/40, bilan intégral et répartition',()=>{const state=freshState();for(const mode of ['mock','final']){const set=pick(state,mode);assert.equal(set.length,40);assert.equal(new Set(set.map(q=>q.id)).size,40);assert.equal(new Set(set.map(q=>q.module)).size,modules.length);state.session=createSession(mode,set);for(const q of set.slice(0,35))state.session.answers[q.id]=q.correct;const result=finishSession(state,questions);assert.equal(result.correct,35);assert.equal(result.total,40);assert.equal(result.results.filter(item=>!item.correct).length,5);}assert.equal(state.history.length,2);});
+test('état de session, profil, leçon, favoris et historique après rechargement',()=>{const state=freshState();state.name='Jean';state.level=3;state.completed[modules[0].lessons[0].id]=true;state.favorites.push(glossary[0].term);state.session=createSession('practice',pick(state,'practice'));state.session.position=2;state.session.answers[state.session.ids[0]]=[0];writeState(storage,state);assert.deepEqual(readState(storage),state);});

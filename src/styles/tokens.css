@@ -1,0 +1,95 @@
+/* Cap au large · jetons de conception (mission 3).
+   Palette « carte et carnet » : papier de carte, encre bleu nuit, teinte des petits fonds,
+   magenta des feux sur les cartes marines comme unique accent.
+   Contrastes mesurés dans docs/UX.md §4.1. */
+
+:root {
+  color-scheme: light;
+
+  /* Couleurs d'interface */
+  --encre: #102a3c;          /* texte : 13,8:1 sur papier */
+  --encre-douce: #46596a;    /* texte secondaire : 6,7:1 sur papier */
+  --papier: #f6f7f3;         /* fond de page */
+  --blanc: #ffffff;          /* surfaces de lecture et de réponse */
+  --haut-fond: #e2edf1;      /* encadrés, objectifs, schémas */
+  --haut-fond-fort: #c9dde5; /* barres de fond des jauges */
+  --marine: #17466e;         /* action principale : blanc 9,8:1 */
+  --marine-fonce: #0f3556;   /* survol de l'action principale */
+  --nuit: #0e2a44;           /* pied de page */
+  --nuit-texte: #c7d6e2;     /* texte sur nuit : 9,9:1 */
+  --magenta: #a3256b;        /* accent : route, focus, termes : 6,4:1 */
+  --magenta-pale: #f6e4ee;
+  --filet: #d5dde2;          /* filets décoratifs */
+  --filet-fort: #6b7a88;     /* bordures de contrôles : 4,1:1 */
+
+  /* États (toujours doublés d'une icône et d'un mot) */
+  --juste: #1d6b3a;
+  --juste-fond: #e6f2e8;
+  --faux: #a42a22;
+  --faux-fond: #fbe8e5;
+  --ocre: #7a4a00;
+  --sable: #fbf0d6;
+  --focus: var(--magenta);
+  --focus-nuit: #ffd166;
+
+  /* Couleurs des schémas (convention AISM, jamais utilisées pour l'interface) */
+  --svg-mer: #dceaf0;
+  --svg-terre: #eadfc0;
+  --svg-nuit: #0b1e2d;
+
+  /* Typographie */
+  --police-titre: "Sitka Heading", "Sitka Text", "Iowan Old Style", "Charter", "Bitstream Charter", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --police-texte: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+
+  --t-petit: 0.9375rem;                               /* 15 px, minimum absolu */
+  --t-base: 1.125rem;                                 /* 18 px téléphone */
+  --t-grand: 1.25rem;                                 /* chapeau, énoncés */
+  --t-h3: 1.25rem;
+  --t-h2: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+  --t-h1: clamp(2rem, 1.45rem + 2.4vw, 3rem);
+  --interligne: 1.6;
+  --interligne-long: 1.65;
+  --interligne-titre: 1.18;
+  --mesure: 42rem;                                    /* ≈ 68 caractères */
+
+  /* Espacements */
+  --e-1: 0.25rem;  /* 4 */
+  --e-2: 0.5rem;   /* 8 */
+  --e-3: 0.75rem;  /* 12 */
+  --e-4: 1rem;     /* 16 */
+  --e-5: 1.5rem;   /* 24 */
+  --e-6: 2rem;     /* 32 */
+  --e-7: 3rem;     /* 48 */
+  --e-8: 4rem;     /* 64 */
+  --e-9: 6rem;     /* 96 */
+
+  /* Formes */
+  --rayon-controle: 6px;
+  --rayon-bloc: 10px;
+  --trait: 1px;
+  --trait-fort: 2px;
+  --cible: 48px;                                      /* cible tactile minimale */
+  --conteneur: 72rem;
+  --marge-page: 1.25rem;
+  --ombre-entete: 0 1px 0 var(--filet), 0 6px 16px -12px rgb(16 42 60 / 0.35);
+
+  /* Mouvement */
+  --duree: 160ms;
+  --courbe: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (min-width: 600px) {
+  :root { --marge-page: 2rem; }
+}
+
+@media (min-width: 900px) {
+  :root { --t-base: 1.1875rem; } /* 19 px */
+}
+
+/* Préférence de taille du texte (page Profil) : <html data-taille="grand"> */
+:root[data-taille="grand"] { font-size: 112.5%; }
+:root[data-taille="tres-grand"] { font-size: 125%; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duree: 0ms; }
+}

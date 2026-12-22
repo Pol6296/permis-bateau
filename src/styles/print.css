@@ -1,0 +1,13 @@
+/* Cap au large · impression d'une leçon ou d'un bilan. */
+@media print {
+  :root { --t-base: 11.5pt; }
+  body { background: #fff; color: #000; }
+  .site-header, .site-footer, .skip-link, .nav-toggle, .lesson-foot, .question-actions, .btn, .interactif, .qnav { display: none !important; }
+  .page { padding: 0; max-width: none; }
+  a { color: #000; }
+  .lesson-body a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
+  .figure, .block, .feedback, .choice { break-inside: avoid; }
+  .figure__media { background: none; border: 1px solid #999; }
+  details.block--approfondir > :not(summary) { display: block; }
+  h1, h2, h3 { break-after: avoid; }
+}

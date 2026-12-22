@@ -1,0 +1,20 @@
+{
+  "name": "cap-au-large",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js src 4173",
+    "build": "node scripts/build.js",
+    "preview": "node scripts/serve.js dist 4174",
+    "test": "node --test tests/unit/*.test.js",
+    "e2e": "playwright test",
+    "verifier": "npm test && npm run build && npm run e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "esbuild": "^0.28.2"
+  },
+  "description": "Entraînement au permis plaisance option côtière"
+}
