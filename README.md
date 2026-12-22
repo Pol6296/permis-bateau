@@ -55,6 +55,9 @@ Contrôle tous les contenus (références, visuels, sources) puis produit `dist/
 
 ## Hébergement
 
+Le site est publié sur GitHub Pages : **https://pol6296.github.io/permis-bateau/**. Le script `.github/workflows/pages.yml` relance les tests, compile et republie le site à chaque envoi sur la branche `feat/site-permis-cotier`.
+
+
 `dist/` est un site statique : il peut être publié sur n'importe quel hébergeur de pages statiques (GitHub Pages, Netlify, Cloudflare Pages, espace web d'un fournisseur d'accès…). Aucune donnée personnelle n'est envoyée : la progression reste dans le navigateur de chaque visiteur. Une publication rend le site public : elle se décide avec le propriétaire du projet.
 
 ## Sources
