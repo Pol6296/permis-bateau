@@ -1,6 +1,6 @@
 # État du projet · Cap au large (permis plaisance option côtière)
 
-Mis à jour : 2026-12-22. Branche de travail : `feat/site-permis-cotier` (aucun commit à ce jour).
+Mis à jour : 2026-12-22. Branche de travail : `feat/site-permis-cotier`, poussée sur le dépôt public https://github.com/Pol6296/permis-bateau (branche par défaut).
 
 ## Jalons
 
@@ -15,13 +15,13 @@ Mis à jour : 2026-12-22. Branche de travail : `feat/site-permis-cotier` (aucun 
 | J6 | 6 interactifs pédagogiques | Fait |
 | J7 | Intégration, tests unitaires (22) et de bout en bout (19) | Fait : `npm run verifier` vert le 22/12 (voir `docs/QA.md`) |
 | J8 | Revues : réglementaire, concordance questions/schémas, français, design | Faites et appliquées (voir `docs/QA.md`) |
-| J9 | Livraison : `dist/` à ouvrir par double-clic (README) ; hébergement envisagé | Livré en local ; publication en ligne et commit en attente de l'accord de Pol |
+| J9 | Livraison : `dist/` à ouvrir par double-clic (README) ; hébergement envisagé | Fait : en ligne sur https://pol6296.github.io/permis-bateau/ (GitHub Pages, accord de Pol du 22/12), republié à chaque envoi par `.github/workflows/pages.yml` après les tests unitaires ; README illustré de captures (docs/images, données de démonstration) |
 
 ## Questions ouvertes pour Pol
 
 - Périmètre : option côtière seule (choix par défaut appliqué), ou option eaux intérieures en plus ? (épreuve et programme distincts : second parcours complet)
 - Photos de navigation : autorisation de télécharger des photos libres (Wikimedia Commons) avec attribution ? Sans réponse, le site reste illustré par des schémas originaux.
-- Hébergement partagé : à décider en fin de projet (publication externe = accord explicite).
+- Hébergement : GitHub Pages, dépôt public (décidé par Pol le 22/12).
 
 ## Points invérifiables (Légifrance bloque l'accès automatisé), formulés avec prudence
 
